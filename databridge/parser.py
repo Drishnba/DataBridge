@@ -2,13 +2,16 @@ from .records import Reading
 
 class CsvDecoder:
     def decode(self, source, line):
+        parts = line.split(",")
+        if len(parts) != 2:
+            raise ValueError("expected exactly two comma-separated fields")
+        external_id, raw_value = (part.strip() for part in parts)
+        if not external_id:
+            raise ValueError("external_id must not be empty")
         try:
-            external_id, raw_value = line.split(",")
-            if not external_id.strip():
-                return None
             value = int(raw_value)
-            if value < 0:
-                return None
-            return Reading(source, external_id.strip(), value)
-        except ValueError:
-            return None
+        except ValueError as exc:
+            raise ValueError("value must be an integer") from exc
+        if value < 0:
+            raise ValueError("value must be non-negative")
+        return Reading(source, external_id, value)

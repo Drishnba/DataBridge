@@ -1,0 +1,85 @@
+test_bad_rows_are_reported_with_line_numbers (test_regressions.DataBridgeRegressionTests.test_bad_rows_are_reported_with_line_numbers) ... FAIL
+test_changed_duplicate_is_reported_as_conflict (test_regressions.DataBridgeRegressionTests.test_changed_duplicate_is_reported_as_conflict) ... FAIL
+test_completed_job_is_skipped (test_regressions.DataBridgeRegressionTests.test_completed_job_is_skipped) ... ok
+test_empty_id_and_extra_columns_are_rejected (test_regressions.DataBridgeRegressionTests.test_empty_id_and_extra_columns_are_rejected) ... FAIL
+test_identical_duplicate_does_not_increase_count (test_regressions.DataBridgeRegressionTests.test_identical_duplicate_does_not_increase_count) ... FAIL
+test_key_is_source_and_external_id (test_regressions.DataBridgeRegressionTests.test_key_is_source_and_external_id) ... ok
+test_partial_job_can_be_retried_with_same_id (test_regressions.DataBridgeRegressionTests.test_partial_job_can_be_retried_with_same_id) ... FAIL
+test_success_only_when_all_rows_valid (test_regressions.DataBridgeRegressionTests.test_success_only_when_all_rows_valid) ... FAIL
+
+======================================================================
+FAIL: test_bad_rows_are_reported_with_line_numbers (test_regressions.DataBridgeRegressionTests.test_bad_rows_are_reported_with_line_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 9, in test_bad_rows_are_reported_with_line_numbers
+    self.assertEqual(result.status, "PARTIAL")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'PARTIAL'
+- SUCCESS
++ PARTIAL
+
+
+======================================================================
+FAIL: test_changed_duplicate_is_reported_as_conflict (test_regressions.DataBridgeRegressionTests.test_changed_duplicate_is_reported_as_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 26, in test_changed_duplicate_is_reported_as_conflict
+    self.assertEqual(result.status, "PARTIAL")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'PARTIAL'
+- SUCCESS
++ PARTIAL
+
+
+======================================================================
+FAIL: test_empty_id_and_extra_columns_are_rejected (test_regressions.DataBridgeRegressionTests.test_empty_id_and_extra_columns_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 51, in test_empty_id_and_extra_columns_are_rejected
+    self.assertEqual(result.status, "FAILED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'FAILED'
+- SUCCESS
++ FAILED
+
+
+======================================================================
+FAIL: test_identical_duplicate_does_not_increase_count (test_regressions.DataBridgeRegressionTests.test_identical_duplicate_does_not_increase_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 21, in test_identical_duplicate_does_not_increase_count
+    self.assertEqual(self.app.analytics.summary("station-a"), {"count": 1, "total": 10})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'count': 2, 'total': 20} != {'count': 1, 'total': 10}
+- {'count': 2, 'total': 20}
+?           ^           ^
+
++ {'count': 1, 'total': 10}
+?           ^           ^
+
+
+======================================================================
+FAIL: test_partial_job_can_be_retried_with_same_id (test_regressions.DataBridgeRegressionTests.test_partial_job_can_be_retried_with_same_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 33, in test_partial_job_can_be_retried_with_same_id
+    self.assertEqual(first.status, "PARTIAL")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' != 'PARTIAL'
+- SUCCESS
++ PARTIAL
+
+
+======================================================================
+FAIL: test_success_only_when_all_rows_valid (test_regressions.DataBridgeRegressionTests.test_success_only_when_all_rows_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/final_databridge/02_databridge_python/tests/test_regressions.py", line 15, in test_success_only_when_all_rows_valid
+    self.assertNotEqual(result.status, "SUCCESS")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SUCCESS' == 'SUCCESS'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+FAILED (failures=6)
